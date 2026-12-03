@@ -1,0 +1,6 @@
+site_name: Proyecto Intermodular ASIR - CreviArena eSports
+
+nav:
+  - Inicio: index.md
+  - 1. Introducción y Caracterización: 01_introduccion.md
+  - 2. Marco Tecnológico y Requisitos: 02_marco_tecnologico.md
