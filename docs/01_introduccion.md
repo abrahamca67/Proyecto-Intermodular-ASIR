@@ -1,100 +1,73 @@
 # 1. Introducción y Caracterización del Reto
 
-## 1.1. Análisis y Elección de Propuesta
+## 1.1. Caracterización del Reto (RA1.1)
 
-Antes de iniciar la definición técnica, se analizaron las dos propuestas planteadas para el tejido empresarial de Crevillent: la **Propuesta 1 (Asociación UNIFAM)** y la **Propuesta 2 (Estudio de videojuegos CreviPlay)**.
+### 1.1.1. Título del reto
+**Infraestructura integral de TI y plataforma web centralizada para la gestión de torneos y ligas de eSports (CreviArena eSports).**
 
-### Comparativa de propuestas
+### 1.1.2. Contexto de la organización
+**CreviArena eSports** es una asociación juvenil y entidad organizadora de competiciones de deportes electrónicos de ámbito local y comarcal (Crevillent y entorno del Baix Vinalopó). A lo largo de la temporada organiza ligas regulares, torneos relámpago online y eventos presenciales en distintos videojuegos competitivos, reuniendo a decenas de equipos amateur y semiprofesionales.
 
-| Criterio de análisis | Propuesta 1: Asociación UNIFAM | Propuesta 2: Estudio CreviPlay |
-| :--- | :--- | :--- |
-| **Tipo de organización** | Asociación empresarial real sin ánimo de lucro (>15 empresas textiles de Crevillent). | Estudio independiente de videojuegos de nueva creación (entidad simulada). |
-| **Información pública verificable** | Alta: web oficial (`unifam.es`), listado real de asociados, sello *Alfombras de Crevillente* y marca *WOOLAN*. | Baja: empresa ficticia; requiere tomar como referencia estudios externos del entorno (ej. Baviux en Elche). |
-| **Complejidad de Base de Datos (ASGBD)** | Alta: modelo relacional rico (empresas asociadas, productos, categorías, materiales y usuarios con distintos permisos). | Media: tablas orientadas a portafolio (proyectos, desarrolladores y contactos). |
-| **Requisitos Web y Roles (IAW)** | Portal multiempresa con buscador/filtros avanzados, paneles independientes por fabricante y administración global. | Sitio corporativo tipo portafolio multimedia con gestor básico de proyectos y noticias. |
-| **Impacto en el entorno local** | Directo sobre el principal motor industrial histórico de Crevillent y su digitalización sectorial. | Proyección digital en un sector emergente, pero sin tejido asociativo previo. |
-| **Desventajas / Riesgos** | Mayor carga de modelado de datos y necesidad de aislar estrictamente los permisos entre empresas asociadas. | Menor complejidad en la lógica de negocio y necesidad de generar recursos gráficos ficticios. |
+Hasta la fecha, la organización ha gestionado su actividad de forma artesanal: las inscripciones de equipos se recogen mediante formularios sueltos, los horarios y emparejamientos se comunican por redes sociales o canales de mensajería instantánea y los resultados de las partidas se anotan manualmente en hojas de cálculo compartidas. Con el crecimiento en el número de participantes, patrocinadores y espectadores en directo, este modelo de gestión ha quedado desbordado.
 
-### Justificación de la elección
+### 1.1.3. Problemática o necesidad
+El crecimiento de las competiciones organizadas por CreviArena eSports ha puesto de manifiesto una serie de problemas operativos que afectan tanto a los organizadores como a los participantes y al público:
 
-Se selecciona la **Propuesta 1: Infraestructura completa de TI y plataforma web centralizada para UNIFAM** por tres motivos principales:
+* **Dispersión y duplicidad de la información:** Los datos de inscripción de equipos, plantillas de jugadores, horarios y actas de partidas están repartidos en múltiples hojas de cálculo y chats sin un criterio unificado, lo que provoca errores en los cruces y pérdida de historial competitivo.
+* **Falta de transparencia y actualización en tiempo real:** Los jugadores y aficionados no disponen de un punto oficial único donde consultar clasificaciones actualizadas, cuadros de eliminatorias o estadísticas tras finalizar cada jornada.
+* **Ineficiencia en el arbitraje y validación de resultados:** Los árbitros carecen de un canal formal y seguro para registrar resultados oficiales y evidencias de las partidas, generando retrasos y reclamaciones entre capitanes de equipo.
+* **Ausencia de control de acceso y protección de datos:** La información personal de los jugadores inscritos (nombres, correos electrónicos, identificadores de juego) se maneja sin políticas claras de privacidad ni permisos diferenciados según el rol de cada miembro de la organización.
+* **Vulnerabilidad en la continuidad de los eventos:** Durante las jornadas de competición con picos elevados de consulta simultánea, los medios actuales sufren caídas o bloqueos, y no existen procedimientos de respaldo que garanticen la recuperación inmediata de los datos ante un fallo o manipulación indebida.
 
-1. **Riqueza técnica intermodular:** La gestión de más de 15 empresas asociadas exige implementar aislamiento de roles, consultas relacionales complejas en MySQL, seguridad perimetral y automatización de copias de seguridad, demostrando con mayor solvencia las competencias de 2.º de ASIR.
-2. **Realismo y trazabilidad:** Al tratarse de una asociación real de Crevillent con presencia pública verificable, el análisis del contexto empresarial, de mercado y geográfico se apoya en datos reales del sector alfombrero.
-3. **Escalabilidad:** Permite plantear una primera fase centrada en el catálogo unificado y la infraestructura base, dejando abierta una futura evolución hacia comercio electrónico B2B/B2C.
+### 1.1.4. Objetivos
 
----
+#### Objetivo general
+Diseñar, desplegar y securizar una infraestructura tecnológica propia y una plataforma web centralizada para **CreviArena eSports** que permita gestionar de forma integral, automatizada y segura el ciclo de vida completo de sus torneos y ligas.
 
-## 1.2. Caracterización del Reto (RA1.1)
+#### Objetivos específicos
+1. Centralizar en un único portal web la información oficial de la organización, incluyendo noticias, normativas, calendario de competiciones y clasificaciones en tiempo real.
+2. Automatizar el proceso de inscripción de equipos y jugadores, validando plantillas y evitando duplicidades o conflictos de horarios.
+3. Proporcionar paneles privados con control de acceso basado en roles diferenciados para administradores globales, árbitros de torneo y capitanes de equipo.
+4. Garantizar la integridad y disponibilidad de los datos de partidas, estadísticas y usuarios mediante un sistema gestor de bases de datos estructurado y copias de seguridad periódicas.
+5. Proteger la infraestructura y los servicios frente a accesos no autorizados y caídas durante los picos de tráfico en días de torneo mediante medidas de seguridad perimetral y monitorización.
+6. Documentar íntegramente el despliegue, la administración y el uso del sistema para asegurar su mantenimiento y escalabilidad futura.
 
-### Título del reto
-**Infraestructura completa de TI y plataforma web centralizada para la Asociación de Fabricantes de Alfombras de Crevillent (UNIFAM).**
+### 1.1.5. Identificación y mapa de interesados
 
-### Contexto de la organización
-UNIFAM es la asociación empresarial que representa y defiende los intereses de más de 15 fabricantes de alfombras, moquetas y textiles técnicos ubicados en Crevillent (Alicante). Aunque actúa como interlocutor institucional del sector y promueve marcas colectivas como *Alfombras de Crevillente* y *WOOLAN*, carece de infraestructura tecnológica propia para prestar servicios digitales centralizados a sus asociados. Actualmente, cada fabricante mantiene su catálogo por separado (PDF estáticos, hojas de cálculo o webs individuales sin conexión entre sí).
+| Interesado | Relación con el proyecto | Necesidad principal | Interés | Influencia |
+| :--- | :--- | :--- | :---: | :---: |
+| **Junta Directiva de CreviArena eSports** | Promotores y responsables máximos de la organización | Contar con una plataforma profesional, fiable y escalable que centralice la gestión de torneos y mejore la imagen ante patrocinadores. | Alto | Alto |
+| **Árbitros y staff técnico de torneo** | Usuarios operativos con permisos de validación | Disponer de un panel rápido y seguro para introducir resultados, validar actas y resolver incidencias durante las jornadas. | Alto | Alto |
+| **Capitanes y jugadores inscritos** | Usuarios participantes en las competiciones | Inscribir a sus equipos fácilmente, consultar horarios, reportar marcadores y ver su historial de estadísticas sin errores. | Alto | Medio |
+| **Espectadores y comunidad gamer** | Usuarios visitantes y seguidores de las ligas | Acceder de forma fluida desde cualquier dispositivo a cuadros de torneos, clasificaciones en vivo y enlaces a retransmisiones. | Alto | Bajo |
+| **Patrocinadores y colaboradores locales** | Entidades financiadoras y comercios del entorno | Tener visibilidad destacada en un portal oficial con métricas claras de audiencia y participación. | Medio | Alto |
+| **Equipo técnico ASIR (Autor/a)** | Diseñador, implantador y administrador del sistema | Cumplir todos los requisitos técnicos del Proyecto Intermodular integrando redes, sistemas, bases de datos, web y seguridad. | Alto | Alto |
+| **Profesorado / Tribunal evaluador** | Supervisores académicos del Proyecto Intermodular | Verificar la viabilidad técnica, la trazabilidad documental y el dominio de las competencias del ciclo de 2.º de ASIR. | Alto | Alto |
 
-### Problemática identificada
-La ausencia total de infraestructura tecnológica en la sede asociativa genera los siguientes problemas operativos y comerciales:
-
-* **Inexistencia de infraestructura base:** No existen servidores propios, sistemas gestores de bases de datos ni servicios de red internos (DNS, DHCP, SSH, FTP) administrados por la asociación.
-* **Fragmentación de la oferta:** No hay un escaparate digital unificado donde clientes, arquitectos o distribuidores puedan consultar y comparar los productos de todas las empresas asociadas.
-* **Falta de seguridad y respaldo:** No existen políticas de control de acceso, cifrado de comunicaciones ni sistemas automatizados de copias de seguridad a nivel asociativo.
-* **Baja visibilidad digital conjunta:** Dificultad para ejecutar campañas de promoción sectorial unificadas y carencia de métricas para detectar tendencias de demanda por materiales o estilos.
-
-### Objetivos del proyecto
-
-**Objetivo general:**
-Diseñar e implementar desde cero una infraestructura de TI segura, virtualizada y escalable para UNIFAM que soporte una plataforma web centralizada con el catálogo unificado de todas sus empresas asociadas.
-
-**Objetivos específicos:**
-1. Desplegar desde cero la infraestructura de red y servidores en un entorno virtualizado aislado y reproducible.
-2. Configurar los servicios de red esenciales (DNS, SSH, FTP y servidor web Apache) garantizando la conectividad y administración remota segura.
-3. Implementar un sistema gestor de bases de datos relacional (MySQL) para almacenar de forma íntegra empresas, productos, materiales, categorías y usuarios.
-4. Desarrollar e implantar una plataforma web centralizada sobre WordPress y PHP que unifique el catálogo del sector *Alfombras de Crevillente*.
-5. Incorporar un motor de búsqueda y filtrado multicriterio (por fabricante, categoría, material y rango de precios).
-6. Habilitar paneles de administración diferenciados por rol (administrador global de UNIFAM y gestores individuales de cada empresa asociada).
-7. Aplicar medidas de seguridad perimetral y de aplicación (cortafuegos, redes aisladas, acceso SSH mediante clave pública y cifrado HTTPS/SSL).
-8. Establecer un sistema automatizado de copias de seguridad (backups diarios) y scripts de mantenimiento y monitorización del sistema.
-
-### Identificación y clasificación de interesados
-
-| Interesado / Grupo | Categoría | Rol en el proyecto | Necesidades / Expectativas | Nivel de Interés | Nivel de Influencia |
-| :--- | :--- | :--- | :--- | :---: | :---: |
-| **Director y Junta Directiva de UNIFAM** | Primario | Patrocinadores y clientes principales | Modernizar la imagen del sector, reducir costes operativos y disponer de control global sobre la plataforma. | Alto | Alto |
-| **Empresas asociadas (>15 fabricantes)** | Primario | Usuarios administradores de catálogo | Publicar y actualizar sus productos fácilmente sin que otras empresas modifiquen sus datos. | Alto | Alto |
-| **Equipo de desarrollo (Alumnado ASIR)** | Primario | Técnicos e implantadores | Cumplir los requisitos técnicos y académicos de todos los módulos dentro del plazo establecido. | Alto | Alto |
-| **Tutor/a del Proyecto Intermodular** | Primario | Supervisor y evaluador | Verificar la viabilidad técnica, la calidad documental y el cumplimiento de los RA del ciclo. | Alto | Alto |
-| **Clientes finales, interioristas y arquitectos** | Secundario | Usuarios consumidores del catálogo | Encontrar, filtrar y comparar alfombras de distintos fabricantes en un único portal rápido y accesible. | Alto | Bajo |
-| **Distribuidores y mayoristas** | Secundario | Compradores B2B | Consultar especificaciones técnicas y exportar catálogos en formato PDF/Excel. | Medio | Medio |
-| **Instituciones públicas (Ayuntamiento / Conselleria)** | Secundario | Entidades de apoyo y promoción | Impulsar la digitalización e internacionalización de la industria tradicional de Crevillent. | Medio | Bajo |
-
-### Mapa de interesados (Matriz Poder / Interés)
+#### Matriz Poder / Interés
 
 | | **Bajo Interés** | **Alto Interés** |
 | :--- | :--- | :--- |
-| **Alta Influencia** | **Mantener satisfechos**<br>• Proveedores externos de conectividad/dominio | **Gestionar atentamente (Jugadores clave)**<br>• Director y Junta Directiva de UNIFAM<br>• Empresas asociadas<br>• Equipo de desarrollo (ASIR) y Tutor/a |
-| **Baja Influencia** | **Monitorizar**<br>• Público general sin intención de compra | **Mantener informados**<br>• Clientes potenciales, interioristas y arquitectos<br>• Distribuidores y mayoristas<br>• Instituciones públicas locales y autonómicas |
+| **Alta Influencia** | **Mantener satisfechos**<br>• Patrocinadores y comercios colaboradores | **Gestionar atentamente (Jugadores clave)**<br>• Junta Directiva de CreviArena eSports<br>• Árbitros y staff técnico<br>• Equipo técnico ASIR y Tribunal evaluador |
+| **Baja Influencia** | **Monitorizar**<br>• Visitantes ocasionales sin vinculación a las ligas | **Mantener informados**<br>• Capitanes y jugadores inscritos<br>• Espectadores y comunidad gamer local |
 
 ---
 
-## 1.3. Análisis del Contexto (RA1.2)
+## 1.2. Análisis del Contexto y DAFO (RA1.2)
 
-### Contexto empresarial
-UNIFAM es una organización empresarial sin ánimo de lucro constituida para representar al clúster fabricante de alfombras y moquetas de Crevillent. Agrupa a más de 15 pymes de carácter mayoritariamente familiar con décadas de trayectoria industrial. Su modelo de actividad se basa en la representación institucional, la asistencia conjunta a ferias internacionales (como Heimtextil o Domotex) y la defensa de denominaciones de calidad como *Alfombras de Crevillente* y *WOOLAN* (pura lana virgen).
+### Contexto empresarial y organizativo
+CreviArena eSports funciona como una asociación cultural y deportiva juvenil sin ánimo de lucro. Su estructura organizativa es ligera (junta directiva voluntaria, equipo de arbitraje y coordinadores de retransmisión), financiándose mediante cuotas simbólicas de inscripción y patrocinios de comercios tecnológicos y de ocio del municipio.
 
 ### Contexto tecnológico
-El nivel de digitalización interna de la asociación es muy bajo: carece de servidores propios, directorio centralizado de activos digitales o base de datos unificada. Mientras algunas empresas asociadas disponen de páginas web corporativas propias de distinta antigüedad, otras dependen exclusivamente de catálogos impresos o archivos PDF enviados por correo electrónico, existiendo una brecha tecnológica importante entre asociados.
+El nivel de madurez tecnológica interna es muy bajo: no disponen de servidores propios, base de datos relacional ni dominio corporativo gestionado profesionalmente. Toda su operativa recae en herramientas gratuitas dispersas (Google Forms, hojas de cálculo, Discord y redes sociales) sin integración entre ellas ni copias de seguridad centralizadas.
 
-### Contexto del mercado
-El sector de la alfombra y la moqueta en España tiene en Crevillent su principal núcleo productor (concentrando la mayor parte de la producción nacional). Sin embargo, el mercado afronta una fuerte competencia internacional procedente de fabricantes de bajo coste (Turquía, Bélgica, India) y cambios en los hábitos de compra hacia canales digitales. La diferenciación por calidad, diseño a medida, sostenibilidad (fibras naturales como la lana) y visibilidad online resulta crítica para mantener la competitividad.
-
-### Contexto social y geográfico
-Crevillent (comarca del Baix Vinalopó, Alicante) posee una identidad económica e histórica ligada inseparablemente a la industria textil y alfombrera desde hace siglos (conocida como la *Ciudad de la Alfombra*). La modernización tecnológica de UNIFAM tiene un impacto directo en la preservación del empleo industrial local, la atracción de talento joven y la proyección exterior del municipio.
+### Contexto de mercado y entorno geográfico
+El sector de los deportes electrónicos (eSports) y eventos *gaming* experimenta un crecimiento sostenido entre el público joven en España. En Crevillent y la comarca del Baix Vinalopó existe una amplia base de jugadores amateurs que demandan competiciones presenciales y ligas locales bien organizadas, existiendo un nicho claro al no haber ninguna entidad comarcal con una plataforma propia consolidada.
 
 ### Análisis DAFO
 
 | **FORTALEZAS (Internas)** | **DEBILIDADES (Internas)** |
 | :--- | :--- |
-| • Fuerte tradición industrial y prestigio reconocido (*Alfombras de Crevillente* y *WOOLAN*).<br>• Masa crítica sólida con más de 15 empresas fabricantes asociadas.<br>• Experiencia consolidada en ferias internacionales y exportación.<br>• Respaldo institucional de organismos locales y autonómicos. | • Carencia total de infraestructura de TI propia en la asociación.<br>• Dispersión de catálogos en múltiples formatos incompatibles.<br>• Presupuesto tecnológico limitado al tratarse de una entidad sin ánimo de lucro.<br>• Nivel desigual de madurez digital entre las empresas asociadas. |
+| • Comunidad activa y fidelizada de jugadores locales.<br>• Equipo organizador con experiencia en arbitraje y retransmisiones en directo.<br>• Agilidad para adaptar formatos de torneo a los juegos más demandados.<br>• Coste operativo reducido gracias al apoyo técnico del proyecto ASIR. | • Carencia total de infraestructura de servidores y base de datos propia.<br>• Presupuesto financiero limitado al ser una asociación juvenil.<br>• Procesos manuales propensos a errores humanos en resultados y cruces.<br>• Ausencia de políticas técnicas de seguridad y protección de datos (RGPD). |
 | **OPORTUNIDADES (Externas)** | **AMENAZAS (Externas)** |
-| • Creciente demanda de búsqueda online por parte de arquitectos, interioristas y clientes finales.<br>• Posibilidad de posicionamiento SEO conjunto bajo una marca sectorial única.<br>• Disponibilidad de tecnologías open source y contenedores de bajo coste de despliegue.<br>• Subvenciones y programas públicos de digitalización para pymes y asociaciones. | • Fuerte competencia de productores internacionales con precios agresivos.<br>• Rápida obsolescencia tecnológica si no se establece un plan de mantenimiento.<br>• Riesgos de ciberseguridad (ataques web, robo o alteración de datos) al abrir servicios a Internet.<br>• Resistencia al cambio de algunas empresas asociadas a la hora de mantener actualizado su catálogo. |
+| • Creciente interés de comercios locales y marcas por patrocinar eventos juveniles.<br>• Disponibilidad de software libre (Linux, Docker, WordPress, MySQL) sin coste de licencias.<br>• Posibilidad de escalar hacia ligas intercomarcales en la provincia de Alicante.<br>• Integración con plataformas de streaming (Twitch/YouTube) para ampliar audiencia. | • Picos bruscos de tráfico simultáneo durante finales que pueden saturar el servidor.<br>• Riesgos de ataques web (DDoS, inyección SQL, robo de cuentas de árbitros).<br>• Competencia de grandes plataformas online nacionales.<br>• Abandono de usuarios si la web presenta lentitud o fallos durante una jornada. |
